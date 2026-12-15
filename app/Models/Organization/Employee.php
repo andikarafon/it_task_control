@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use App\Models\Project\ProjectMember;
+
 
 class Employee extends Model
 {
@@ -60,4 +62,16 @@ class Employee extends Model
     {
         return $this->hasOne(User::class);
     }
+
+    /**
+ * Project Membership History
+ */
+public function projectMemberships(): HasMany
+{
+    return $this->hasMany(
+        ProjectMember::class,
+        'employee_id'
+    );
+}
+
 }
