@@ -91,4 +91,15 @@ public function milestones(): HasMany
     );
 }
 
+/**
+ * Project Audit History
+ */
+public function audits(): HasMany
+{
+    return $this->hasMany(
+        ProjectAudit::class,
+        'project_id'
+    );
+}
+
 }
