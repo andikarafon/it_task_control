@@ -9,8 +9,13 @@ class ChangeProjectStatusRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        // Authorization dilakukan melalui ProjectPolicy di Controller.
-        return true;
+        $project = $this->route('project');
+    
+        if (! $project instanceof \App\Models\Project\Project) {
+            return false;
+        }
+    
+        return $this->user()?->can('close', $project) ?? false;
     }
 
     public function rules(): array

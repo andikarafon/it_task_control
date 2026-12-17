@@ -214,14 +214,19 @@ public function transitionStatus(
 
         // Validate project completion.
         if ($targetStatus === 'completed') {
+
+            // All active milestones must be completed.
+            // Cancelled milestones are excluded.
+            $this->validateMilestoneCompletion($project);
+
             $completionDate = Carbon::today()->toDateString();
-        
+
             if ($completionDate < $project->start_date->toDateString()) {
                 throw ValidationException::withMessages([
                     'actual_end_date' => 'Project cannot be completed before its start date.',
                 ]);
             }
-        
+
             $project->actual_end_date = $completionDate;
         }
 

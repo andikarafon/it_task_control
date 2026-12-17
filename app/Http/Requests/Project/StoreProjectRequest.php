@@ -9,8 +9,10 @@ class StoreProjectRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        // Authorization dilakukan melalui ProjectPolicy di Controller.
-        return true;
+        return $this->user()?->can(
+            'create',
+            \App\Models\Project\Project::class
+        ) ?? false;
     }
 
     public function rules(): array
